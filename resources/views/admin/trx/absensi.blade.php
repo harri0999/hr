@@ -33,31 +33,33 @@
                                         <th>LateIn</th>
                                         <th>Early Out</th>
                                         <th>Over Time</th>
+                                        <th>DayOff OT</th>
                                         <th>Kode</th>
-                                        
-                                        {{-- <th>LateIn</th> --}}
-                                        {{-- <th>EarlyOut</th> --}}
-                                        {{-- <th>Keterangan</th> --}}
-                                    </tr>
+                                        <th>Keterangan</th>
+                                        <th>Late</th>
+                                        <th>Early</th>
+                                        <th>Over</th>
+                                        <th>DayOff</th>
+                                  </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($result as $row) 
-                                    <tr>
-                                        {{-- <td>{{ $key+1 }}</td>   --}}
-                                        {{-- <td>{{ $item->employee_name }}</td> 
-                                        <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('Y-m-d') }}</td>                  
-                                        <td>{{ $item->waktu_awal ? \Carbon\Carbon::parse($item->waktu_awal)->format('H:i:s') : '*' }}</td>
-                                        <td>{{ $item->waktu_akhir ? \Carbon\Carbon::parse($item->waktu_akhir)->format('H:i:s') : '*' }}</td> --}}
-
-                                        <td>{{ $row['nama_pegawai'] }}</td>                                        
+                                    <tr>                                   
+                                        <td>{{ $row['nama'] }}</td>                                        
                                         <td>{{ \Carbon\Carbon::parse($row['tanggal'])->format('d-m-Y') }}</td>
-                                        <td>{{ $row['waktu_awal'] ? \Carbon\Carbon::parse($row['waktu_awal'])->format('H:i:s') : '-' }} </td>
-                                        <td>{{ $row['waktu_akhir'] ? \Carbon\Carbon::parse($row['waktu_akhir'])->format('H:i:s') : '-' }} </td>
+                                        <td>{{ $row['dutyOn'] ? \Carbon\Carbon::parse($row['dutyOn'])->format('H:i:s') : '-' }} </td>
+                                        <td>{{ $row['dutyOff'] ? \Carbon\Carbon::parse($row['dutyOff'])->format('H:i:s') : '-' }} </td>
                                         <td>{{ $row['lateIn'] ? \Carbon\Carbon::parse($row['lateIn'])->format('H:i:s') : '-' }} </td>
                                         <td>{{ $row['earlyOut'] ? \Carbon\Carbon::parse($row['earlyOut'])->format('H:i:s') : '-' }} </td>
                                         <td>{{ $row['overTime'] ? \Carbon\Carbon::parse($row['overTime'])->format('H:i:s') : '-' }} </td>
-                                        <td></td>
-                                            
+                                        <td>{{ $row['dayoffOT'] ? \Carbon\Carbon::parse($row['dayoffOT'])->format('H:i:s') : '-' }} </td>                                        
+                                        <td>{{ $row['kdAbsen'] }}</td>                                        
+                                        <td>{{ $row['keterangan'] }}</td>                                        
+                                        <td>{{ $row['totLateIn'] }}</td>                                        
+                                        <td>{{ $row['totEarlyOut'] }}</td>                                        
+                                        <td>{{ $row['totOverTime'] }}</td>                                        
+                                        <td>{{ $row['totDayOffOT'] }}</td>                                        
+                                        
                                     </tr>
                                     @endforeach
                                 </tbody>

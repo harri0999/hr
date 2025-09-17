@@ -24,7 +24,7 @@
                             <div class="col-xl-2 col-md-2">
                                 <div class="form-group mb-3">
                                     <label for="example-text-input" class="form-label">Periode</label>
-                                     <select class="form-select" name="periode">
+                                     <select class="form-select" name="periode" id="periode">
                                         <option>Select</option>
                                         @foreach ($periode as $per)
                                             <option value="{{ $per->periode }}">{{ $per->periode }}</option>
@@ -35,7 +35,7 @@
                             <div class="col-xl-3 col-md-6">
                                 <div class="form-group mb-3">
                                     <label for="example-text-input" class="form-label">Cabang</label>
-                                    <select name="branch_id" class="form-select">
+                                    <select name="branch_id" id="branch_id" class="form-select">
                                         <option>Select</option>
                                         @foreach ($branch as $cab)
                                             <option value="{{ $cab->id }}">{{ $cab->branch_name }}</option>
@@ -63,6 +63,25 @@
 </div>
 
 <script type="text/javascript">
+document.getElementById("myForm").addEventListener("submit", function(e) {
+    const periode = document.getElementById("periode").value;
+    const branch  = document.getElementById("branch_id").value;
+
+    if (periode === "Select" || periode === "") {
+        e.preventDefault();
+        alert("Pilih Periode !!");
+        return;
+    }
+
+    if (branch === "Select" || branch === "") {
+        e.preventDefault();
+        alert("Pilih Cabang !!");
+        return;
+    }
+});
+</script>
+
+{{-- <script type="text/javascript">
     $(document).ready(function (){
         $('#myForm').validate({
             rules: {
@@ -94,5 +113,5 @@
             },
         });
     });    
-</script>
+</script> --}}
 @endsection

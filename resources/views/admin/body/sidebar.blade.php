@@ -38,7 +38,6 @@
                         <li><a href=""><span data-key="t-alerts">Shift By Employee</span></a></li>
                         <li><a href=""><span data-key="t-alerts">Add Attendance</span></a></li>          
                         <li><a href="{{ route('process.att') }}"><span data-key="t-alerts">Process Attendance</span></a></li>                        
-
                     </ul>
                 </li>
 
@@ -48,12 +47,8 @@
                         <span data-key="t-ui-elements">Reports</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
-                        <li><a href="extended-lightbox.html" data-key="t-lightbox">Lightbox</a></li>
-                        <li><a href="extended-rangeslider.html" data-key="t-range-slider">Range Slider</a></li>
-                        <li><a href="extended-sweet-alert.html" data-key="t-sweet-alert">SweetAlert 2</a></li>
-                        <li><a href="extended-session-timeout.html" data-key="t-session-timeout">Session Timeout</a></li>
-                        <li><a href="extended-rating.html" data-key="t-rating">Rating</a></li>
-                        <li><a href="extended-notifications.html" data-key="t-notifications">Notifications</a></li>
+                        <li><a href="{{ route('rpt.attByEmpl') }}" data-key="t-alerts">Attendance By Employee</a></li>
+                        <li><a href="extended-notifications.html" data-key="t-alerts">Attendance Summary</a></li>
                     </ul>
                 </li>
             </ul>

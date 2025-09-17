@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\MstPeriodeController;
 use App\Http\Controllers\Admin\TrLeaveController;
 use App\Http\Controllers\Admin\TrLateEarlyController;
 use App\Http\Controllers\Admin\ProcessController;
+use App\Http\Controllers\Admin\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -125,10 +126,14 @@ Route::middleware('admin')->group(function() {
     Route::controller(ProcessController::class)->group(function(){
         Route::get('/process/att', 'ProcessAtt')->name('process.att');
         Route::post('/process/store', 'ProcessStore')->name('process.store');
-
-
     });;
 
+    Route::controller(ReportController::class)->group(function(){
+        Route::get('/report/attByEmployee', 'attByEmployee')->name('rpt.attByEmpl');
+        Route::post('/report/reportPdf', 'reportPdf')->name('rpt.reportPdf');
+    });;
+
+    
 });
 
 
